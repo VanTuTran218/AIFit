@@ -28,6 +28,7 @@ import {
   History,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { PricingSection } from '../components/pricing/PricingSection';
 import {
   AreaChart,
   Area,
@@ -56,6 +57,7 @@ const NAV_LINKS = [
   { label: 'Trang chủ', href: '#hero' },
   { label: 'Công nghệ AI', href: '#tech' },
   { label: 'Bài tập', href: '#exercises' },
+  { label: 'Gói tập', href: '#pricing' },
   { label: 'Hướng dẫn', href: '#how-it-works' },
   { label: 'Giới thiệu', href: '#about' },
 ];
@@ -1684,6 +1686,13 @@ export default function LandingPage() {
         <Section7ThreeSteps />
         <Section8TrackProgress />
         <Section9PrivacyPriority />
+        <section id="pricing" className="relative py-28 bg-[#101114] border-b border-white/5 overflow-hidden">
+          <AmbientLight color="#C9A227" position="center" size="lg" intensity={0.14} />
+          <GrainOverlay opacity={0.03} />
+          <div className="relative z-10 max-w-7xl mx-auto px-6">
+            <PricingSection theme="dark" showHeader={true} />
+          </div>
+        </section>
         <Section10FAQ />
         <Section11FinalCTA />
       </main>

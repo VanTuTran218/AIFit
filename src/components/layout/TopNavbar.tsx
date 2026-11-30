@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LogOut, User as UserIcon, Shield, Menu, X, ChevronDown } from 'lucide-react';
+import { LogOut, User as UserIcon, Shield, Menu, X, ChevronDown, Crown } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { useToast } from '../ui/Toast';
+import { getStoredPlan, type PlanId } from '../../data/pricingPlans';
 
 export const TopNavbar: React.FC = () => {
   const { user, logout } = useAuth();
@@ -15,7 +16,14 @@ export const TopNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activePlan, setActivePlan] = useState<PlanId>(() => getStoredPlan());
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncPlan = () => setActivePlan(getStoredPlan());
+    window.addEventListener('aifit-plan-changed', syncPlan);
+    return () => window.removeEventListener('aifit-plan-changed', syncPlan);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 15);
@@ -43,6 +51,7 @@ export const TopNavbar: React.FC = () => {
   const navLinks = [
     { label: 'Trang chủ', path: '/' },
     { label: 'Lịch sử tập luyện', path: '/history' },
+    { label: 'Gói hội viên', path: '/pricing' },
     { label: 'Hồ sơ cá nhân', path: '/profile' },
   ];
 
@@ -132,8 +141,18 @@ export const TopNavbar: React.FC = () => {
                   <span className="text-xs font-semibold text-[#202124] max-w-[130px] truncate leading-tight">
                     {user?.fullName || 'Học viên'}
                   </span>
-                  <span className="text-[10px] text-[#626770] leading-none mt-0.5">
-                    {user?.role === 'Admin' ? 'Quản trị viên' : 'Học viên'}
+                  <span className="text-[10px] text-[#626770] leading-none mt-0.5 flex items-center gap-1">
+                    {user?.role === 'Admin' ? (
+                      'Quản trị viên'
+                    ) : activePlan === 'vip' ? (
+                      <span className="text-[#92701B] font-bold inline-flex items-center gap-0.5">
+                        <Crown className="w-2.5 h-2.5" /> VIP Elite
+                      </span>
+                    ) : activePlan === 'pro' ? (
+                      <span className="text-[#80601D] font-semibold">Gói Pro</span>
+                    ) : (
+                      'Học viên'
+                    )}
                   </span>
                 </div>
                 <ChevronDown

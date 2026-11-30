@@ -18,6 +18,7 @@ import WorkoutSummaryPage from './pages/trainee/WorkoutSummaryPage';
 import HistoryPage from './pages/trainee/HistoryPage';
 import SessionDetailPage from './pages/trainee/SessionDetailPage';
 import ProfilePage from './pages/trainee/ProfilePage';
+import PricingPage from './pages/trainee/PricingPage';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -124,6 +125,14 @@ export default function App() {
               element={
                 <RequireAuth role="Trainee">
                   <ProfilePage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/pricing"
+              element={
+                <RequireAuth role="Trainee">
+                  <PricingPage />
                 </RequireAuth>
               }
             />
